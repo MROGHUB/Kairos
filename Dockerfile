@@ -3,7 +3,7 @@ RUN apk add --no-cache su-exec
 ENV NODE_ENV=production APPDATA_DIR=/appdata PORT=8090 PUID=1000 PGID=1000
 WORKDIR /app
 # No runtime dependencies to install.
-COPY package.json LICENSE ./
+COPY package.json ./
 COPY server ./server
 COPY public ./public
 COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
