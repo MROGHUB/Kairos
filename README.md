@@ -1,6 +1,6 @@
 # Kairos
 
-The dedicated screen client for Chronos. It mirrors what Chronos sends; all configuration after pairing is done in Chronos.
+Dedicated screen client for Chronos. It mirrors what Chronos sends; all configuration after pairing is done in Chronos.
 
 ## Screenshots
 
