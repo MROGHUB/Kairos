@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c121c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Kairos</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon.svg">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/layouts.css">
+  <link rel="stylesheet" href="/css/kairos.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body class="display">
+  <div id="stage"><div id="shift"><div id="zoom"><div id="screen"></div></div></div></div>
+
+  <main id="setup" hidden>
+    <div class="panel">
+      <h1><img src="/icons/icon.svg" alt="" width="34" height="34"> Kairos</h1>
+      <p id="setup-problem" class="problem" role="alert" hidden></p>
+
+      <form id="setup-form" hidden>
+        <label class="field">Chronos address<input id="url" type="text" inputmode="url" placeholder="http://192.168.1.10:8080" autocomplete="off"></label>
+        <label class="field" id="pin-field" hidden>PIN<input id="pin" type="password" autocomplete="off"></label>
+        <button class="primary" type="submit" id="pair-button">Pair with a 6-digit code</button>
+        <details>
+          <summary>Use a token instead</summary>
+          <label class="field">Token<input id="token" type="password" placeholder="krs_…" autocomplete="off"></label>
+          <button type="button" id="token-button">Connect with token</button>
+        </details>
+      </form>
+
+      <div id="pairing" hidden>
+        <p>In Chronos open <strong>Devices &amp; Casts</strong> and claim this code.</p>
+        <p id="pair-code" class="pair-code"></p>
+        <img id="pair-qr" alt="QR code that opens Chronos with this pairing code">
+        <button type="button" id="cancel-button">Cancel</button>
+      </div>
+
+      <p id="connecting" hidden>Connecting to Chronos…</p>
+    </div>
+  </main>
+
+  <div id="banner" role="status" hidden></div>
+  <div id="dim" aria-hidden="true"></div>
+  <div id="blackout" aria-hidden="true" hidden></div>
+  <div id="offline" role="status" hidden>Reconnecting…</div>
+  <div id="identify" hidden></div>
+  <button id="sound-unlock" hidden>Tap to enable sound</button>
+
+  <div id="controls">
+    <button id="fullscreen-button" title="Full screen" aria-label="Full screen">⛶</button>
+    <button id="settings-button" title="Settings" aria-label="Settings">⚙</button>
+    <button id="close-button" title="Close" aria-label="Close">✕</button>
+  </div>
+
+  <dialog id="settings" aria-label="Screen settings">
+    <div class="device-head"><h2>Screen settings</h2><button id="settings-close">Done</button></div>
+    <p class="muted">These adjust this screen only. Everything else is set in Chronos.</p>
+    <label class="field">Scale <output id="out-scale"></output><input id="set-scale" type="range" min="0.5" max="2" step="0.05"></label>
+    <label class="field">Edge margin (TV overscan) <output id="out-margin"></output><input id="set-margin" type="range" min="0" max="10" step="0.5"></label>
+    <label class="field">Move left / right <output id="out-offsetX"></output><input id="set-offsetX" type="range" min="-10" max="10" step="0.5"></label>
+    <label class="field">Move up / down <output id="out-offsetY"></output><input id="set-offsetY" type="range" min="-10" max="10" step="0.5"></label>
+    <label class="field check"><input id="set-muted" type="checkbox"> Mute this screen</label>
+    <div class="row"><button id="reset-button">Reset screen settings</button></div>
+    <hr>
+    <p id="info" class="muted"></p>
+    <label class="field" id="unpair-pin-field" hidden>PIN<input id="unpair-pin" type="password" autocomplete="off"></label>
+    <div class="row"><button id="unpair-button" class="danger">Unpair from Chronos</button></div>
+  </dialog>
+
+  <div id="toasts" aria-live="polite"></div>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>

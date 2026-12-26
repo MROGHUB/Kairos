@@ -1,0 +1,18 @@
+services:
+  kairos:
+    build: .
+    image: ${KAIROS_IMAGE:-kairos:local}
+    container_name: kairos
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8090}:8090"
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      CHRONOS_URL: ${CHRONOS_URL:-}
+      KAIROS_TOKEN: ${KAIROS_TOKEN:-}
+      KAIROS_PIN: ${KAIROS_PIN:-}
+    volumes:
+      - ./appdata:/appdata
+    security_opt:
+      - no-new-privileges:true

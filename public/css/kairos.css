@@ -1,0 +1,36 @@
+#zoom { width: 100%; height: 100%; }
+body.display.idle { cursor: none; }
+body.display:not(.idle) { cursor: auto; }
+
+/* Faint until the pointer moves or the screen is touched. */
+#controls { position: fixed; top: 1rem; right: 1rem; z-index: 10; display: flex; gap: .5rem; opacity: .18; transition: opacity .3s; }
+body:not(.idle) #controls, #controls:focus-within { opacity: .9; }
+#controls button { width: 44px; height: 44px; padding: 0; font-size: 1.3rem; border-radius: 50%; background: #0008; color: #fff; border-color: #fff5; cursor: pointer; }
+
+#setup { position: fixed; inset: 0; z-index: 4; overflow: auto; display: flex; background: var(--bg); color: var(--fg); cursor: auto; }
+#setup .panel { margin: auto; width: min(420px, 92vw); padding: 1.5rem 0; text-align: center; }
+#setup h1 { display: flex; gap: .6rem; justify-content: center; align-items: center; }
+#setup form, #pairing { display: flex; flex-direction: column; gap: .8rem; align-items: stretch; text-align: left; }
+#pairing { text-align: center; align-items: center; }
+#setup details label { margin: .6rem 0; }
+.problem { border: 1px solid var(--warn); border-radius: 8px; padding: .5rem .8rem; }
+#pair-qr { width: min(220px, 40vh); height: auto; }
+#settings { width: min(420px, 94vw); cursor: auto; }
+#settings .field { margin: .7rem 0; }
+#settings input[type="range"] { width: 100%; }
+#settings hr { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
+.device-head { display: flex; justify-content: space-between; align-items: center; }
+#toasts { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; }
+.toast { background: var(--surface-2); border: 1px solid var(--accent); border-radius: 10px; padding: .6rem .9rem; margin-top: .5rem; max-width: 80vw; }
+.toast.error { border-color: var(--danger); }
+
+/* The settings dialog and setup form follow the dark theme. */
+#settings { background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; }
+#settings::backdrop { background: #0009; }
+#settings .muted { overflow-wrap: anywhere; }
+#settings button, #setup button { background: var(--surface, #141a26); color: var(--fg); }
+#settings button.danger { color: var(--danger); }
+#setup button.primary { background: var(--accent); color: var(--accent-ink); }
+#settings .check { display: flex; gap: .5rem; align-items: center; }
+#setup label.field { display: flex; flex-direction: column; gap: .3rem; }
+#setup label.field input { width: 100%; box-sizing: border-box; }

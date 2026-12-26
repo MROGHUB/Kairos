@@ -1,0 +1,12 @@
+{
+  "name": "kairos",
+  "version": "1.0.0",
+  "description": "Dedicated display client for Chronos",
+  "type": "module",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "server/index.js",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node server/index.js", "test": "node --test" },
+  "devDependencies": { "ws": "^8.18.0" }
+}
